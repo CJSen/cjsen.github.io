@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark_colorblind" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+    <link rel="icon" href="https://chjs.dpdns.org/chjsblog-favicon.jpg"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="# 1tmsg：阅后即焚的秘密消息服务
+
+> 一个跑在 Cloudflare 上的自部署小工具：把密码、密钥、内部链接发给别人，对方看一次，服务器上的内容立刻删除。">
+<meta property="og:title" content="1tmsg：阅后即焚的秘密消息服务">
+<meta property="og:description" content="# 1tmsg：阅后即焚的秘密消息服务
+
+> 一个跑在 Cloudflare 上的自部署小工具：把密码、密钥、内部链接发给别人，对方看一次，服务器上的内容立刻删除。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chjs.dpdns.org/post/38.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/48038717?v=4">
+<title>1tmsg：阅后即焚的秘密消息服务</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">1tmsg：阅后即焚的秘密消息服务</h1>
+<div class="title-right">
+    <a href="https://chjs.dpdns.org" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/CJSen/cjsen.github.io/issues/38" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><h1>1tmsg：阅后即焚的秘密消息服务</h1>
+<blockquote>
+<p>一个跑在 Cloudflare 上的自部署小工具：把密码、密钥、内部链接发给别人，对方看一次，服务器上的内容立刻删除。</p>
+</blockquote>
+<h2>为什么要做这个</h2>
+<p>有些东西不适合长期留在聊天记录里。一个临时密码、一把 API Key、一个内部地址，发出去之后过几天再看，就已经没人记得它是否还有效；更麻烦的是，聊天记录会被同步、备份、转发，内容一旦发出去就很难收回来。</p>
+<p>现成的方案不少，但要么需要自己维护一台服务器和数据库，要么得注册账号，要么界面和部署流程都偏重。我想要的是更轻的东西：不需要账号，不需要 VPS，不需要装数据库，对方打开一次就销毁。</p>
+<p>于是有了 <a href="https://github.com/CJSen/1tmsg">1tmsg</a>。它跑在 Cloudflare Workers 上，加密在浏览器里完成，服务器只保存一段看不懂的密文。</p>
+<blockquote>
+<p>【截图占位】1tmsg 创建页：输入框、销毁选项与生成按钮。请补充图片。</p>
+</blockquote>
+<h2>30 秒说清楚它做了什么</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>场景</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>适合</td>
+<td>一次性密码、API Key、内部地址、临时凭证，以及不想留在聊天记录里的文字</td>
+</tr>
+<tr>
+<td>不适合</td>
+<td>长期存档、多人协作、需要审计留痕的场景</td>
+</tr>
+<tr>
+<td>隐私怎么保证</td>
+<td>解密密钥在链接的 <code class="notranslate">#</code> 之后，浏览器负责加解密，服务器既没有密钥也没有明文</td>
+</tr>
+<tr>
+<td>怎么销毁</td>
+<td>默认阅后即焚，打开一次就删除密文；也可以设置过期时间、查看次数和访问密码</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>简单说，你在页面里填的内容，Cloudflare 也看不到。</p>
+<h2>部署大概五分钟</h2>
+<p>准备工作只有三样：一个 Cloudflare 账号，命令行部署时再装上 Git 和 Node.js 22 及以上版本。</p>
+<p>项目提供两种版本，区别只在于要不要图片功能：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>版本</th>
+<th>配置文件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅文字，默认</td>
+<td><code class="notranslate">wrangler.jsonc</code></td>
+<td>文字和 Markdown，不需要 R2，也不用绑支付方式</td>
+</tr>
+<tr>
+<td>支持图片</td>
+<td><code class="notranslate">wrangler.images.jsonc</code></td>
+<td>可以发图片，需要开通 Cloudflare R2 并建桶</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>两份配置的差别就是一段 <code class="notranslate">r2_buckets</code>。图片密文存在 R2 里，而 R2 开通时需要绑定支付方式。不想绑卡的话，直接用默认的仅文字版本就行。</p>
+<p>命令行部署的步骤很短：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">git clone https://github.com/<span class="pl-k">&lt;</span>你的账号<span class="pl-k">&gt;</span>/1tmsg.git
+<span class="pl-c1">cd</span> 1tmsg
+npm install
+npx wrangler login
+npm run deploy</pre></div>
+<p>需要图片功能时，先开通 R2 并建桶，再加一条七天自动清理的兜底规则：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npx wrangler r2 bucket create 1tmsg-blobs
+npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7</pre></div>
+<p>部署时用 <code class="notranslate">-c</code> 指定图片版配置：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npm run deploy -- -c wrangler.images.jsonc</pre></div>
+<blockquote>
+<p>【截图占位】Cloudflare Workers 控制台里的部署配置页面。请补充图片。</p>
+</blockquote>
+<p>部署完成后，终端会打印一个形如 <code class="notranslate">https://1tmsg.&lt;你的账号&gt;.workers.dev</code> 的地址。打开它就能用，把这个地址分享给需要的人即可。也可以到 Workers 控制台配一个自定义域名，方便记忆。</p>
+<p>除了命令行，仓库还提供了 Deploy to Cloudflare 一键按钮和网页部署方式。一键部署适合体验，后续更新需要重新部署；想跟着上游代码更新，还是推荐 fork 后用网页部署或命令行部署。</p>
+<blockquote>
+<p>【截图占位】命令行部署成功后的输出，重点标出访问地址。请补充图片。</p>
+</blockquote>
+<h2>一个仓库部署多套配置</h2>
+<p>这点我觉得挺实用。在 fork 出来的仓库里新建一份 <code class="notranslate">wrangler.me.jsonc</code>，部署时用 <code class="notranslate">-c</code> 指定它，同一份代码就能按不同配置部署成多个 Worker。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npm run deploy -- -c wrangler.me.jsonc</pre></div>
+<p>这类自定义配置文件默认不进版本库，<code class="notranslate">.gitignore</code> 里的 <code class="notranslate">wrangler*.jsonc</code> 已经覆盖，只有 <code class="notranslate">wrangler.jsonc</code> 和 <code class="notranslate">wrangler.images.jsonc</code> 是例外。好处是自己的域名、桶名、功能开关都留在本地，<code class="notranslate">git pull</code> 更新上游代码时不会冲突。</p>
+<p>文件名必须用 <code class="notranslate">.jsonc</code> 结尾。Wrangler 按扩展名判断配置格式，不认的后缀会被整份忽略。</p>
+<h2>用起来是什么样</h2>
+<ol>
+<li>打开自己的服务地址，填写内容，支持 Markdown；图片版还能直接粘贴或拖入图片</li>
+<li>按需选择阅后即焚、过期时间、可查看次数和访问密码，然后点创建并复制链接</li>
+<li>把链接发给对方。对方打开一次，内容在浏览器里解密显示，服务器上的密文同时删除</li>
+</ol>
+<blockquote>
+<p>【截图占位】创建成功后的页面：展示生成的链接，并标出 <code class="notranslate">#</code> 之后的密钥部分。请补充图片。</p>
+</blockquote>
+<blockquote>
+<p>【截图占位】对方打开链接后的查看页，以及手机端效果。请补充图片。</p>
+</blockquote>
+<p>默认的限制大致是这些：文本内容最大 10 MB，过期时间 3 分钟到 7 天，可查看次数 1 到 100 次，访问密码至少 6 位，连续输错 10 次销毁消息，每个 IP 每分钟最多创建 30 条。图片版另外有单张 10 MB、最多 8 张、合计 50 MB 的限制，全站图片总容量默认 5 GB。</p>
+<h2>安全上做了哪些事</h2>
+<p><strong>明文只在浏览器里存在。</strong> 加解密都在本地完成，服务器只负责存取密文。即使数据库泄露，拿到的也只是密文和过期时间这类元数据。</p>
+<p><strong>解密密钥放在链接的 <code class="notranslate">#</code> 之后。</strong> 按浏览器规范，这部分内容不会发给服务器，页面打开后也会立刻从地址栏抹掉。</p>
+<p><strong>页面零外部依赖。</strong> 不加载 CDN、统计脚本、外部字体和图片，所有前端代码都来自项目自己；页面上也没有内联脚本，配合严格的 CSP 和安全响应头，第三方很难往解密页面里塞东西。</p>
+<p><strong>唯一的本地存储是语言偏好。</strong> 只有点了右上角的语言切换按钮，浏览器才会记一个 <code class="notranslate">zh</code> 或 <code class="notranslate">en</code>，不含消息内容或密钥。</p>
+<p>技术栈是 TypeScript 加 Web Crypto，服务端用 Cloudflare Workers 和 Durable Objects（SQLite）。开启图片功能时再加一个私有 R2 桶。不需要 VPS、MySQL 或 Redis。完整的安全模型和设计取舍写在仓库的 <code class="notranslate">docs/spec.md</code> 里。</p>
+<p>图片版还有一条全站容量红线：创建带图片的消息时，先按申报的体积在全局计数器里原子预留空间，预留不到就直接返回 <code class="notranslate">507</code>，消息不会被创建。消息销毁、上传超时或到期清理时，预留会原样归还，每条消息最多归还一次。计数器放在一个独立的 Durable Object 里，并发创建也不会把总量刷过上限。</p>
+<h2>关于合法使用</h2>
+<p>这部分得说清楚。1tmsg 是自部署工具，作者不运营任何公开实例，也拿不到任何实例里的数据。解密密钥只在链接的 <code class="notranslate">#</code> 之后，这在技术上决定了任何人都无法审查实例内容。因此，合规与法律责任由部署者和使用者自行承担。</p>
+<p>项目仅限合法用途，不得用于传播违法信息、处理他人个人信息或协助犯罪活动。如果你打算把实例对外开放，建议先做几件事：配好 Cloudflare 账号的 abuse 联系人，在 <code class="notranslate">vars.ABUSE_CONTACT</code> 里填一个真实可用的举报邮箱或网址，准备好收到举报后的处置动作，并把处置过程记录在案。也可以考虑用 Cloudflare Access 把访问范围收窄到熟人。</p>
+<h2>最后</h2>
+<p>这个项目的目标很小：让一段敏感内容安全地送到另一个人手里，看完就没了。部署不需要花钱，免费的 Workers 和 Durable Objects 额度足够日常使用；不想绑卡就走默认的仅文字版本，整个流程不会碰到 R2。</p>
+<p>项目基于 MIT 许可开源，欢迎去 <a href="https://github.com/CJSen/1tmsg">1tmsg</a> 看看。如果觉得有用，麻烦点个 star。</p>
+</div>
+<div style="font-size:small;margin-top:8px;float:right;">❤️ 转载文章请注明出处，谢谢！❤️</div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://chjs.dpdns.org">chjs's blog</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("03/23/2023"!=""){
+    var startSite=new Date("03/23/2023");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行"+diffDay+"天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","CJSen/cjsen.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+<script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script>
+
+</html>
