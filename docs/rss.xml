@@ -1,5 +1,16 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>chjs's blog</title><link>https://chjs.dpdns.org</link><description>chjs的个人小站--但行好事，莫问前程</description><copyright>chjs's blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/48038717?v=4</url><title>avatar</title><link>https://chjs.dpdns.org</link></image><lastBuildDate>Tue, 28 Apr 2026 03:54:01 +0000</lastBuildDate><managingEditor>chjs's blog</managingEditor><ttl>60</ttl><webMaster>chjs's blog</webMaster><item><title>使用openspec 为minichat更新新特性</title><link>https://chjs.dpdns.org/post/32.html</link><description>记录一次使用 OpenSpec 为 minichat 增加特性的实践笔记
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>chjs's blog</title><link>https://chjs.dpdns.org</link><description>chjs的个人小站--但行好事，莫问前程</description><copyright>chjs's blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/48038717?v=4</url><title>avatar</title><link>https://chjs.dpdns.org</link></image><lastBuildDate>Thu, 10 Dec 2026 15:03:11 +0000</lastBuildDate><managingEditor>chjs's blog</managingEditor><ttl>60</ttl><webMaster>chjs's blog</webMaster><item><title>test-new-igmeek</title><link>https://chjs.dpdns.org/post/33.html</link><description># 测试新版igmeek
+
+### 不知道怎么样
+
+反正随性写一些东西就对了
+![igmeek 测试](https://github.com/user-attachments/assets/586271b4-926e-4f0e-bf2a-3c895ef06f64)
+
+&lt;!-- ##{'timestamp':1796914020}## --&gt;。</description><content:encoded>&lt;h1&gt;测试新版igmeek&lt;/h1&gt;
+&lt;h3&gt;不知道怎么样&lt;/h3&gt;
+&lt;p&gt;反正随性写一些东西就对了&lt;br&gt;
+&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/586271b4-926e-4f0e-bf2a-3c895ef06f64"&gt;&lt;img src="https://github.com/user-attachments/assets/586271b4-926e-4f0e-bf2a-3c895ef06f64" alt="igmeek 测试" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
+</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/33.html</guid><pubDate>Thu, 10 Dec 2026 15:02:19 +0000</pubDate></item><item><title>使用openspec 为minichat更新新特性</title><link>https://chjs.dpdns.org/post/32.html</link><description>记录一次使用 OpenSpec 为 minichat 增加特性的实践笔记
 
 minichat 是我二开的一个私密聊天室，之前给它加了图片和表情发送功能。</description><content:encoded>&lt;p&gt;记录一次使用 OpenSpec 为 minichat 增加特性的实践笔记&lt;/p&gt;
 &lt;p&gt;minichat 是我二开的一个私密聊天室，之前给它加了图片和表情发送功能。但因为使用很少，基本没有用户反馈，所以也就很久没更新。&lt;/p&gt;
