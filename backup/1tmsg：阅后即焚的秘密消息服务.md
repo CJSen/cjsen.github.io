@@ -10,7 +10,7 @@
 
 于是有了 [1tmsg](https://github.com/CJSen/1tmsg)。它跑在 Cloudflare Workers 上，加密在浏览器里完成，服务器只保存一段看不懂的密文。
 
-> 【截图占位】1tmsg 创建页：输入框、销毁选项与生成按钮。请补充图片。
+<img width="560" alt="1tmsg 创建页" src="https://github.com/user-attachments/assets/985d4cc5-a7a4-414a-a575-4fd1408f6374" />
 
 ## 30 秒说清楚它做了什么
 
@@ -59,13 +59,11 @@ npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7
 npm run deploy -- -c wrangler.images.jsonc
 ```
 
-> 【截图占位】Cloudflare Workers 控制台里的部署配置页面。请补充图片。
+<img width="600" alt="Cloudflare Workers 部署配置" src="https://github.com/user-attachments/assets/4a50acb1-e8fd-4aa6-998e-13389b13d199" />
 
 部署完成后，终端会打印一个形如 `https://1tmsg.<你的账号>.workers.dev` 的地址。打开它就能用，把这个地址分享给需要的人即可。也可以到 Workers 控制台配一个自定义域名，方便记忆。
 
 除了命令行，仓库还提供了 Deploy to Cloudflare 一键按钮和网页部署方式。一键部署适合体验，后续更新需要重新部署；想跟着上游代码更新，还是推荐 fork 后用网页部署或命令行部署。
-
-> 【截图占位】命令行部署成功后的输出，重点标出访问地址。请补充图片。
 
 ## 一个仓库部署多套配置
 
@@ -85,9 +83,9 @@ npm run deploy -- -c wrangler.me.jsonc
 2. 按需选择阅后即焚、过期时间、可查看次数和访问密码，然后点创建并复制链接
 3. 把链接发给对方。对方打开一次，内容在浏览器里解密显示，服务器上的密文同时删除
 
-> 【截图占位】创建成功后的页面：展示生成的链接，并标出 `#` 之后的密钥部分。请补充图片。
+<img width="560" alt="创建成功后的链接" src="https://github.com/user-attachments/assets/4fdc9588-0315-4c4e-9724-e5306d3a7674" />
 
-> 【截图占位】对方打开链接后的查看页，以及手机端效果。请补充图片。
+<img width="480" alt="对方打开后的查看效果" src="https://github.com/user-attachments/assets/327c7c96-c238-41f5-bb1d-d8b8d1783689" />
 
 默认的限制大致是这些：文本内容最大 10 MB，过期时间 3 分钟到 7 天，可查看次数 1 到 100 次，访问密码至少 6 位，连续输错 10 次销毁消息，每个 IP 每分钟最多创建 30 条。图片版另外有单张 10 MB、最多 8 张、合计 50 MB 的限制，全站图片总容量默认 5 GB。
 

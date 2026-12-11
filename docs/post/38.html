@@ -95,9 +95,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>有些东西不适合长期留在聊天记录里。一个临时密码、一把 API Key、一个内部地址，发出去之后过几天再看，就已经没人记得它是否还有效；更麻烦的是，聊天记录会被同步、备份、转发，内容一旦发出去就很难收回来。</p>
 <p>现成的方案不少，但要么需要自己维护一台服务器和数据库，要么得注册账号，要么界面和部署流程都偏重。我想要的是更轻的东西：不需要账号，不需要 VPS，不需要装数据库，对方打开一次就销毁。</p>
 <p>于是有了 <a href="https://github.com/CJSen/1tmsg">1tmsg</a>。它跑在 Cloudflare Workers 上，加密在浏览器里完成，服务器只保存一段看不懂的密文。</p>
-<blockquote>
-<p>【截图占位】1tmsg 创建页：输入框、销毁选项与生成按钮。请补充图片。</p>
-</blockquote>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/985d4cc5-a7a4-414a-a575-4fd1408f6374"><img width="560" alt="1tmsg 创建页" src="https://github.com/user-attachments/assets/985d4cc5-a7a4-414a-a575-4fd1408f6374" style="max-width: 100%;"></a></p>
 <h2>30 秒说清楚它做了什么</h2>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -162,14 +160,9 @@ npm run deploy</pre></div>
 npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7</pre></div>
 <p>部署时用 <code class="notranslate">-c</code> 指定图片版配置：</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">npm run deploy -- -c wrangler.images.jsonc</pre></div>
-<blockquote>
-<p>【截图占位】Cloudflare Workers 控制台里的部署配置页面。请补充图片。</p>
-</blockquote>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/4a50acb1-e8fd-4aa6-998e-13389b13d199"><img width="600" alt="Cloudflare Workers 部署配置" src="https://github.com/user-attachments/assets/4a50acb1-e8fd-4aa6-998e-13389b13d199" style="max-width: 100%;"></a></p>
 <p>部署完成后，终端会打印一个形如 <code class="notranslate">https://1tmsg.&lt;你的账号&gt;.workers.dev</code> 的地址。打开它就能用，把这个地址分享给需要的人即可。也可以到 Workers 控制台配一个自定义域名，方便记忆。</p>
 <p>除了命令行，仓库还提供了 Deploy to Cloudflare 一键按钮和网页部署方式。一键部署适合体验，后续更新需要重新部署；想跟着上游代码更新，还是推荐 fork 后用网页部署或命令行部署。</p>
-<blockquote>
-<p>【截图占位】命令行部署成功后的输出，重点标出访问地址。请补充图片。</p>
-</blockquote>
 <h2>一个仓库部署多套配置</h2>
 <p>这点我觉得挺实用。在 fork 出来的仓库里新建一份 <code class="notranslate">wrangler.me.jsonc</code>，部署时用 <code class="notranslate">-c</code> 指定它，同一份代码就能按不同配置部署成多个 Worker。</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">npm run deploy -- -c wrangler.me.jsonc</pre></div>
@@ -181,12 +174,8 @@ npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7</pre
 <li>按需选择阅后即焚、过期时间、可查看次数和访问密码，然后点创建并复制链接</li>
 <li>把链接发给对方。对方打开一次，内容在浏览器里解密显示，服务器上的密文同时删除</li>
 </ol>
-<blockquote>
-<p>【截图占位】创建成功后的页面：展示生成的链接，并标出 <code class="notranslate">#</code> 之后的密钥部分。请补充图片。</p>
-</blockquote>
-<blockquote>
-<p>【截图占位】对方打开链接后的查看页，以及手机端效果。请补充图片。</p>
-</blockquote>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/4fdc9588-0315-4c4e-9724-e5306d3a7674"><img width="560" alt="创建成功后的链接" src="https://github.com/user-attachments/assets/4fdc9588-0315-4c4e-9724-e5306d3a7674" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/327c7c96-c238-41f5-bb1d-d8b8d1783689"><img width="480" alt="对方打开后的查看效果" src="https://github.com/user-attachments/assets/327c7c96-c238-41f5-bb1d-d8b8d1783689" style="max-width: 100%;"></a></p>
 <p>默认的限制大致是这些：文本内容最大 10 MB，过期时间 3 分钟到 7 天，可查看次数 1 到 100 次，访问密码至少 6 位，连续输错 10 次销毁消息，每个 IP 每分钟最多创建 30 条。图片版另外有单张 10 MB、最多 8 张、合计 50 MB 的限制，全站图片总容量默认 5 GB。</p>
 <h2>安全上做了哪些事</h2>
 <p><strong>明文只在浏览器里存在。</strong> 加解密都在本地完成，服务器只负责存取密文。即使数据库泄露，拿到的也只是密文和过期时间这类元数据。</p>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>chjs's blog</title><link>https://chjs.dpdns.org</link><description>chjs的个人小站--但行好事，莫问前程</description><copyright>chjs's blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/48038717?v=4</url><title>avatar</title><link>https://chjs.dpdns.org</link></image><lastBuildDate>Fri, 11 Dec 2026 09:43:09 +0000</lastBuildDate><managingEditor>chjs's blog</managingEditor><ttl>60</ttl><webMaster>chjs's blog</webMaster><item><title>notify-hub：一个 HTTP 接口把通知发到所有渠道</title><link>https://chjs.dpdns.org/post/40.html</link><description># notify-hub：一个 HTTP 接口把通知发到所有渠道
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>chjs's blog</title><link>https://chjs.dpdns.org</link><description>chjs的个人小站--但行好事，莫问前程</description><copyright>chjs's blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/48038717?v=4</url><title>avatar</title><link>https://chjs.dpdns.org</link></image><lastBuildDate>Fri, 11 Dec 2026 09:45:28 +0000</lastBuildDate><managingEditor>chjs's blog</managingEditor><ttl>60</ttl><webMaster>chjs's blog</webMaster><item><title>notify-hub：一个 HTTP 接口把通知发到所有渠道</title><link>https://chjs.dpdns.org/post/40.html</link><description># notify-hub：一个 HTTP 接口把通知发到所有渠道
 
 &gt; 记录一个自托管通知网关：一个 HTTP 接口，把消息同时发到 QQ、Telegram、钉钉、飞书、Discord、Slack 和邮箱。</description><content:encoded>&lt;h1&gt;notify-hub：一个 HTTP 接口把通知发到所有渠道&lt;/h1&gt;
 &lt;blockquote&gt;
@@ -172,7 +172,7 @@ notify-hub reset-password                        &lt;span class="pl-c"&gt;&lt;sp
 &lt;p&gt;这个项目的出发点很朴素：我不想再为每个小项目重复写通知代码。现在不管是 CI 构建结果，还是服务器上跑的定时任务，都统一发到 notify-hub，再由它分发到各个渠道。&lt;/p&gt;
 &lt;p&gt;版本号只在根目录 &lt;code class="notranslate"&gt;VERSION&lt;/code&gt; 文件里维护，改完打上同名 tag，GitHub Actions 会自动构建六个平台并发布 Release。想加新渠道的话，照着 &lt;code class="notranslate"&gt;internal/provider/provider_demo&lt;/code&gt; 改就行。&lt;/p&gt;
 &lt;p&gt;项目欢迎提 issue 和 PR。如果觉得有用，麻烦去 &lt;a href="https://github.com/CJSen/notify-hub"&gt;notify-hub&lt;/a&gt; 点个 star。&lt;/p&gt;
-</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/40.html</guid><pubDate>Fri, 11 Dec 2026 09:04:01 +0000</pubDate></item><item><title>1tmsg：阅后即焚的秘密消息服务</title><link>https://chjs.dpdns.org/post/38.html</link><description># 1tmsg：阅后即焚的秘密消息服务
+</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/40.html</guid><pubDate>Wed, 25 Nov 2026 18:27:00 +0000</pubDate></item><item><title>1tmsg：阅后即焚的秘密消息服务</title><link>https://chjs.dpdns.org/post/38.html</link><description># 1tmsg：阅后即焚的秘密消息服务
 
 &gt; 一个跑在 Cloudflare 上的自部署小工具：把密码、密钥、内部链接发给别人，对方看一次，服务器上的内容立刻删除。</description><content:encoded>&lt;h1&gt;1tmsg：阅后即焚的秘密消息服务&lt;/h1&gt;
 &lt;blockquote&gt;
@@ -182,9 +182,7 @@ notify-hub reset-password                        &lt;span class="pl-c"&gt;&lt;sp
 &lt;p&gt;有些东西不适合长期留在聊天记录里。一个临时密码、一把 API Key、一个内部地址，发出去之后过几天再看，就已经没人记得它是否还有效；更麻烦的是，聊天记录会被同步、备份、转发，内容一旦发出去就很难收回来。&lt;/p&gt;
 &lt;p&gt;现成的方案不少，但要么需要自己维护一台服务器和数据库，要么得注册账号，要么界面和部署流程都偏重。我想要的是更轻的东西：不需要账号，不需要 VPS，不需要装数据库，对方打开一次就销毁。&lt;/p&gt;
 &lt;p&gt;于是有了 &lt;a href="https://github.com/CJSen/1tmsg"&gt;1tmsg&lt;/a&gt;。它跑在 Cloudflare Workers 上，加密在浏览器里完成，服务器只保存一段看不懂的密文。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【截图占位】1tmsg 创建页：输入框、销毁选项与生成按钮。请补充图片。&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/985d4cc5-a7a4-414a-a575-4fd1408f6374"&gt;&lt;img width="560" alt="1tmsg 创建页" src="https://github.com/user-attachments/assets/985d4cc5-a7a4-414a-a575-4fd1408f6374" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;h2&gt;30 秒说清楚它做了什么&lt;/h2&gt;
 &lt;markdown-accessiblity-table&gt;&lt;table role="table"&gt;
 &lt;thead&gt;
@@ -249,14 +247,9 @@ npm run deploy&lt;/pre&gt;&lt;/div&gt;
 npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7&lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;部署时用 &lt;code class="notranslate"&gt;-c&lt;/code&gt; 指定图片版配置：&lt;/p&gt;
 &lt;div class="highlight highlight-source-shell"&gt;&lt;pre class="notranslate"&gt;npm run deploy -- -c wrangler.images.jsonc&lt;/pre&gt;&lt;/div&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【截图占位】Cloudflare Workers 控制台里的部署配置页面。请补充图片。&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/4a50acb1-e8fd-4aa6-998e-13389b13d199"&gt;&lt;img width="600" alt="Cloudflare Workers 部署配置" src="https://github.com/user-attachments/assets/4a50acb1-e8fd-4aa6-998e-13389b13d199" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;部署完成后，终端会打印一个形如 &lt;code class="notranslate"&gt;https://1tmsg.&amp;lt;你的账号&amp;gt;.workers.dev&lt;/code&gt; 的地址。打开它就能用，把这个地址分享给需要的人即可。也可以到 Workers 控制台配一个自定义域名，方便记忆。&lt;/p&gt;
 &lt;p&gt;除了命令行，仓库还提供了 Deploy to Cloudflare 一键按钮和网页部署方式。一键部署适合体验，后续更新需要重新部署；想跟着上游代码更新，还是推荐 fork 后用网页部署或命令行部署。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【截图占位】命令行部署成功后的输出，重点标出访问地址。请补充图片。&lt;/p&gt;
-&lt;/blockquote&gt;
 &lt;h2&gt;一个仓库部署多套配置&lt;/h2&gt;
 &lt;p&gt;这点我觉得挺实用。在 fork 出来的仓库里新建一份 &lt;code class="notranslate"&gt;wrangler.me.jsonc&lt;/code&gt;，部署时用 &lt;code class="notranslate"&gt;-c&lt;/code&gt; 指定它，同一份代码就能按不同配置部署成多个 Worker。&lt;/p&gt;
 &lt;div class="highlight highlight-source-shell"&gt;&lt;pre class="notranslate"&gt;npm run deploy -- -c wrangler.me.jsonc&lt;/pre&gt;&lt;/div&gt;
@@ -268,12 +261,8 @@ npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7&lt;/
 &lt;li&gt;按需选择阅后即焚、过期时间、可查看次数和访问密码，然后点创建并复制链接&lt;/li&gt;
 &lt;li&gt;把链接发给对方。对方打开一次，内容在浏览器里解密显示，服务器上的密文同时删除&lt;/li&gt;
 &lt;/ol&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【截图占位】创建成功后的页面：展示生成的链接，并标出 &lt;code class="notranslate"&gt;#&lt;/code&gt; 之后的密钥部分。请补充图片。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【截图占位】对方打开链接后的查看页，以及手机端效果。请补充图片。&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/4fdc9588-0315-4c4e-9724-e5306d3a7674"&gt;&lt;img width="560" alt="创建成功后的链接" src="https://github.com/user-attachments/assets/4fdc9588-0315-4c4e-9724-e5306d3a7674" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/327c7c96-c238-41f5-bb1d-d8b8d1783689"&gt;&lt;img width="480" alt="对方打开后的查看效果" src="https://github.com/user-attachments/assets/327c7c96-c238-41f5-bb1d-d8b8d1783689" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;默认的限制大致是这些：文本内容最大 10 MB，过期时间 3 分钟到 7 天，可查看次数 1 到 100 次，访问密码至少 6 位，连续输错 10 次销毁消息，每个 IP 每分钟最多创建 30 条。图片版另外有单张 10 MB、最多 8 张、合计 50 MB 的限制，全站图片总容量默认 5 GB。&lt;/p&gt;
 &lt;h2&gt;安全上做了哪些事&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;明文只在浏览器里存在。&lt;/strong&gt; 加解密都在本地完成，服务器只负责存取密文。即使数据库泄露，拿到的也只是密文和过期时间这类元数据。&lt;/p&gt;
@@ -288,13 +277,7 @@ npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7&lt;/
 &lt;h2&gt;最后&lt;/h2&gt;
 &lt;p&gt;这个项目的目标很小：让一段敏感内容安全地送到另一个人手里，看完就没了。部署不需要花钱，免费的 Workers 和 Durable Objects 额度足够日常使用；不想绑卡就走默认的仅文字版本，整个流程不会碰到 R2。&lt;/p&gt;
 &lt;p&gt;项目基于 MIT 许可开源，欢迎去 &lt;a href="https://github.com/CJSen/1tmsg"&gt;1tmsg&lt;/a&gt; 看看。如果觉得有用，麻烦点个 star。&lt;/p&gt;
-</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/38.html</guid><pubDate>Thu, 10 Dec 2026 18:36:18 +0000</pubDate></item><item><title>测试5-newigmeek</title><link>https://chjs.dpdns.org/post/37.html</link><description>![test5-1](https://github.com/user-attachments/assets/cbc74cd6-a79b-4b18-9035-f947966b5b92)
-
-02:54
-
-&lt;!-- ##{'timestamp':1796925120}## --&gt;。</description><content:encoded>&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/cbc74cd6-a79b-4b18-9035-f947966b5b92"&gt;&lt;img src="https://github.com/user-attachments/assets/cbc74cd6-a79b-4b18-9035-f947966b5b92" alt="test5-1" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;02:54&lt;/p&gt;
-</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/37.html</guid><pubDate>Thu, 10 Dec 2026 17:52:00 +0000</pubDate></item><item><title>ReadBrief：划词即总结的桌面 AI 阅读助手</title><link>https://chjs.dpdns.org/post/39.html</link><description># ReadBrief：划词即总结的桌面 AI 阅读助手
+</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/38.html</guid><pubDate>Sun, 13 Sep 2026 18:27:00 +0000</pubDate></item><item><title>ReadBrief：划词即总结的桌面 AI 阅读助手</title><link>https://chjs.dpdns.org/post/39.html</link><description># ReadBrief：划词即总结的桌面 AI 阅读助手
 
 &gt; 记录一个自己写的小工具：在任意应用里选中一段文字，按一下快捷键，光标旁边直接出要点总结。</description><content:encoded>&lt;h1&gt;ReadBrief：划词即总结的桌面 AI 阅读助手&lt;/h1&gt;
 &lt;blockquote&gt;
