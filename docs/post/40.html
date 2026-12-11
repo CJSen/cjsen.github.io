@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark_colorblind" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+    <link rel="icon" href="https://chjs.dpdns.org/chjsblog-favicon.jpg"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="# notify-hub：一个 HTTP 接口把通知发到所有渠道
+
+> 记录一个自托管通知网关：一个 HTTP 接口，把消息同时发到 QQ、Telegram、钉钉、飞书、Discord、Slack 和邮箱。">
+<meta property="og:title" content="notify-hub：一个 HTTP 接口把通知发到所有渠道">
+<meta property="og:description" content="# notify-hub：一个 HTTP 接口把通知发到所有渠道
+
+> 记录一个自托管通知网关：一个 HTTP 接口，把消息同时发到 QQ、Telegram、钉钉、飞书、Discord、Slack 和邮箱。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chjs.dpdns.org/post/40.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/48038717?v=4">
+<title>notify-hub：一个 HTTP 接口把通知发到所有渠道</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">notify-hub：一个 HTTP 接口把通知发到所有渠道</h1>
+<div class="title-right">
+    <a href="https://chjs.dpdns.org" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/CJSen/cjsen.github.io/issues/40" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><h1>notify-hub：一个 HTTP 接口把通知发到所有渠道</h1>
+<blockquote>
+<p>记录一个自托管通知网关：一个 HTTP 接口，把消息同时发到 QQ、Telegram、钉钉、飞书、Discord、Slack 和邮箱。</p>
+</blockquote>
+<h2>为什么又写了个通知工具</h2>
+<p>我之前的项目里，通知功能基本都是临时写的。CI 构建失败发一条 Telegram，机器人状态异常发一条 QQ，重要提醒再发封邮件。每接一个渠道就复制一段代码，凭据散落在各个项目的环境变量里，改一次配置要翻好几个仓库。</p>
+<p>这类需求其实很统一：把一段文字从一个地方送出去，送到多个地方。真正麻烦的是渠道对接和后续维护。所以就有了 notify-hub：把发送这件事收成一个 HTTP 接口，渠道和凭据集中放在一个服务里管理。项目地址：<a href="https://github.com/CJSen/notify-hub">notify-hub</a>。</p>
+<h2>它的核心思路</h2>
+<p>一句话概括：一次调用，多路投递。</p>
+<p>调用方只需要 POST 一个地址，带上 target、title、content 和 link。target 可以是单个通道名，也可以是一个分组名。发给分组时，组内启用的通道并行发送。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -X POST http://127.0.0.1:8080/api/v1/notify \
+  -H <span class="pl-s"><span class="pl-pds">"</span>Authorization: Bearer <span class="pl-smi">$TOKEN</span><span class="pl-pds">"</span></span> \
+  -H <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> \
+  -H <span class="pl-s"><span class="pl-pds">"</span>X-Source: ci<span class="pl-pds">"</span></span> \
+  -d <span class="pl-s"><span class="pl-pds">'</span>{</span>
+<span class="pl-s">    "target": "ops",</span>
+<span class="pl-s">    "title": "构建失败",</span>
+<span class="pl-s">    "content": "仓库: demo-api\n分支: main\n提交: 3f2a1b",</span>
+<span class="pl-s">    "link": "https://ci.example.com/b/1287"</span>
+<span class="pl-s">  }<span class="pl-pds">'</span></span></pre></div>
+<p>返回是很直接的 JSON：</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{ <span class="pl-ent">"errcode"</span>: <span class="pl-c1">0</span>, <span class="pl-ent">"errmsg"</span>: <span class="pl-s"><span class="pl-pds">"</span>ok<span class="pl-pds">"</span></span> }</pre></div>
+<p>部分通道成功时返回 <code class="notranslate">207</code>，全部失败返回 <code class="notranslate">500</code>。标题、正文、链接在所有通道里都是纯文本，不用为每个平台单独适配格式。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/b10e0439-8075-4069-a8d9-dbd6a8ce2d34"><img width="600" alt="命令行发送通知测试" src="https://github.com/user-attachments/assets/b10e0439-8075-4069-a8d9-dbd6a8ce2d34" style="max-width: 100%;"></a></p>
+<h2>几个设计上的选择</h2>
+<p><strong>单二进制</strong>：Go 编写，使用纯 Go SQLite，<code class="notranslate">CGO_ENABLED=0</code> 可以直接交叉编译。Windows、Linux、macOS 配 amd64 和 arm64 一共六个平台，下载后就能跑，不用装数据库和其他依赖。</p>
+<p><strong>兜底通道</strong>：全部通道都失败时，消息会自动补发到指定的兜底通道。这是我最看重的一点，通知系统最怕的就是安静地丢消息。</p>
+<p><strong>插件化通道</strong>：每个渠道是一个独立目录，包含后端代码和前端资源。实现 <code class="notranslate">contract.Provider</code> 接口，放好 <code class="notranslate">meta.json</code>，再 <code class="notranslate">make generate</code> 就完成注册。仓库里的 <code class="notranslate">internal/provider/provider_demo</code> 是现成模板。</p>
+<p><strong>内嵌管理台</strong>：中英双语 WebUI 直接打包进二进制。QQ、钉钉、飞书这些支持扫码的渠道，可以在页面上扫码创建机器人，不用手抄凭据。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/d0fb5cd0-e8a1-4009-bd1c-6a26889db89e"><img width="600" alt="管理台首页" src="https://github.com/user-attachments/assets/d0fb5cd0-e8a1-4009-bd1c-6a26889db89e" style="max-width: 100%;"></a></p>
+**方便排查**：投递日志和重发、限流、重复内容抑制、通道健康自检、定时兜底演练都在里面。发不出去时能看到是哪个通道的问题，也能手动重发。
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/bd8481d1-b1b0-44be-9bed-b16ba0bb162f"><img width="600" alt="投递日志" src="https://github.com/user-attachments/assets/bd8481d1-b1b0-44be-9bed-b16ba0bb162f" style="max-width: 100%;"></a></p>
+<h2>跑起来很简单</h2>
+<p>从 Releases 下载对应平台的压缩包，或者从源码构建：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">make build          <span class="pl-c"><span class="pl-c">#</span> 产出 ./notify-hub</span>
+./notify-hub serve  <span class="pl-c"><span class="pl-c">#</span> 默认监听 0.0.0.0:8080</span></pre></div>
+<p>首次启动会打印两项信息，记得保存：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">WebUI 尚未初始化，请打开根路径完成创建管理员密码
+  一次性初始化令牌: xxxx   （同时写入 data/setup_token.txt）
+首次启动：调用 Token 已生成   （同时写入 data/initial_token.txt）
+</code></pre>
+<p>打开 <a href="http://localhost:8080%EF%BC%8C%E7%94%A8%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BB%A4%E7%89%8C%E8%AE%BE%E7%BD%AE%E7%AE%A1%E7%90%86%E5%91%98%E5%AF%86%E7%A0%81%EF%BC%8C%E7%84%B6%E5%90%8E%E6%96%B0%E5%BB%BA%E9%80%9A%E9%81%93%EF%BC%8C%E6%8C%89%E9%9C%80%E5%BB%BA%E5%88%86%E7%BB%84%E3%80%82" rel="nofollow">http://localhost:8080，用初始化令牌设置管理员密码，然后新建通道，按需建分组。</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/8621c9b1-976c-4275-b70c-2ca0a7db5bef"><img width="600" alt="首次启动日志" src="https://github.com/user-attachments/assets/8621c9b1-976c-4275-b70c-2ca0a7db5bef" style="max-width: 100%;"></a></p>
+<p>对外提供几个基础接口：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">GET</code></td>
+<td><code class="notranslate">/healthz</code></td>
+<td>存活检查</td>
+</tr>
+<tr>
+<td><code class="notranslate">GET</code></td>
+<td><code class="notranslate">/readyz</code></td>
+<td>就绪检查（SQLite 可读）</td>
+</tr>
+<tr>
+<td><code class="notranslate">GET</code></td>
+<td><code class="notranslate">/api/v1/targets</code></td>
+<td>列出可投递的通道与分组</td>
+</tr>
+<tr>
+<td><code class="notranslate">POST</code></td>
+<td><code class="notranslate">/api/v1/notify</code></td>
+<td>发送通知</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>管理接口在 <code class="notranslate">/admin/api/*</code>，仅 WebUI 会话可用。</p>
+<h2>现在支持的通道</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>通道</th>
+<th>接入方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QQ 机器人</td>
+<td>扫码绑定，引导获取 openid，Bot API 投递</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td>Bot Token 加 chat_id</td>
+</tr>
+<tr>
+<td>钉钉</td>
+<td>企业内部应用机器人，扫码创建应用</td>
+</tr>
+<tr>
+<td>飞书</td>
+<td>企业自建应用，扫码创建并挑选目标</td>
+</tr>
+<tr>
+<td>Discord</td>
+<td>Bot Token 加频道 ID</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td>Bot Token 或 Incoming Webhook</td>
+</tr>
+<tr>
+<td>邮件</td>
+<td>SMTP</td>
+</tr>
+<tr>
+<td>示例通道</td>
+<td>插件开发模板，默认不启用</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>日常运维也能直接用命令行：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">notify-hub serve                                 <span class="pl-c"><span class="pl-c">#</span> 启动服务</span>
+notify-hub send -target ops -content <span class="pl-s"><span class="pl-pds">"</span>hello<span class="pl-pds">"</span></span>     <span class="pl-c"><span class="pl-c">#</span> 本机直接发一条</span>
+notify-hub token info<span class="pl-k">|</span>reset                      <span class="pl-c"><span class="pl-c">#</span> 查看或重置调用 Token</span>
+notify-hub channel add<span class="pl-k">|</span>list<span class="pl-k">|</span>show<span class="pl-k">|</span>enable<span class="pl-k">|</span>disable<span class="pl-k">|</span>test<span class="pl-k">|</span>rm
+notify-hub group add<span class="pl-k">|</span>list<span class="pl-k">|</span>add-channel<span class="pl-k">|</span>rm-channel<span class="pl-k">|</span>rm
+notify-hub fallback set<span class="pl-k">|</span>unset<span class="pl-k">|</span>show               <span class="pl-c"><span class="pl-c">#</span> 全局兜底通道</span>
+notify-hub settings list<span class="pl-k">|</span>get<span class="pl-k">|</span>set                 <span class="pl-c"><span class="pl-c">#</span> 查看或修改运行配置</span>
+notify-hub reset-password                        <span class="pl-c"><span class="pl-c">#</span> 忘记管理员密码时重置</span></pre></div>
+<h2>配置和备份</h2>
+<p>常用的环境变量有这些：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>变量</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">NH_LISTEN</code></td>
+<td><code class="notranslate">0.0.0.0:8080</code></td>
+<td>监听地址</td>
+</tr>
+<tr>
+<td><code class="notranslate">NH_DATA_DIR</code></td>
+<td><code class="notranslate">./data</code></td>
+<td>数据目录</td>
+</tr>
+<tr>
+<td><code class="notranslate">NH_MASTER_KEY</code></td>
+<td>空</td>
+<td>base64 编码的 32 字节密钥，留空则自动生成 <code class="notranslate">data/master.key</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">NH_TRUST_PROXY</code></td>
+<td><code class="notranslate">false</code></td>
+<td>是否信任反代的 <code class="notranslate">X-Forwarded-For</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">NH_TZ</code></td>
+<td>系统时区</td>
+<td>业务时区，影响日志与自检时间</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>限流、兜底和通道凭据都在 WebUI 里改，即时生效。备份时把整个 <code class="notranslate">data/</code> 目录拷走就行。这里要留个心：主密钥 <code class="notranslate">master.key</code> 丢了以后，库里加密的字段就恢复不出来了，备份时别漏掉它。</p>
+<h2>最后</h2>
+<p>这个项目的出发点很朴素：我不想再为每个小项目重复写通知代码。现在不管是 CI 构建结果，还是服务器上跑的定时任务，都统一发到 notify-hub，再由它分发到各个渠道。</p>
+<p>版本号只在根目录 <code class="notranslate">VERSION</code> 文件里维护，改完打上同名 tag，GitHub Actions 会自动构建六个平台并发布 Release。想加新渠道的话，照着 <code class="notranslate">internal/provider/provider_demo</code> 改就行。</p>
+<p>项目欢迎提 issue 和 PR。如果觉得有用，麻烦去 <a href="https://github.com/CJSen/notify-hub">notify-hub</a> 点个 star。</p>
+</div>
+<div style="font-size:small;margin-top:8px;float:right;">❤️ 转载文章请注明出处，谢谢！❤️</div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://chjs.dpdns.org">chjs's blog</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("03/23/2023"!=""){
+    var startSite=new Date("03/23/2023");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行"+diffDay+"天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","CJSen/cjsen.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
+
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
+
+</script>
+<script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script>
+
+</html>
