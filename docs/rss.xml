@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>chjs's blog</title><link>https://chjs.dpdns.org</link><description>chjs的个人小站--但行好事，莫问前程</description><copyright>chjs's blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/48038717?v=4</url><title>avatar</title><link>https://chjs.dpdns.org</link></image><lastBuildDate>Thu, 10 Dec 2026 18:37:09 +0000</lastBuildDate><managingEditor>chjs's blog</managingEditor><ttl>60</ttl><webMaster>chjs's blog</webMaster><item><title>1tmsg：阅后即焚的秘密消息服务</title><link>https://chjs.dpdns.org/post/38.html</link><description># 1tmsg：阅后即焚的秘密消息服务
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>chjs's blog</title><link>https://chjs.dpdns.org</link><description>chjs的个人小站--但行好事，莫问前程</description><copyright>chjs's blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/48038717?v=4</url><title>avatar</title><link>https://chjs.dpdns.org</link></image><lastBuildDate>Fri, 11 Dec 2026 07:53:06 +0000</lastBuildDate><managingEditor>chjs's blog</managingEditor><ttl>60</ttl><webMaster>chjs's blog</webMaster><item><title>1tmsg：阅后即焚的秘密消息服务</title><link>https://chjs.dpdns.org/post/38.html</link><description># 1tmsg：阅后即焚的秘密消息服务
 
 &gt; 一个跑在 Cloudflare 上的自部署小工具：把密码、密钥、内部链接发给别人，对方看一次，服务器上的内容立刻删除。</description><content:encoded>&lt;h1&gt;1tmsg：阅后即焚的秘密消息服务&lt;/h1&gt;
 &lt;blockquote&gt;
@@ -115,45 +115,13 @@ npx wrangler r2 bucket lifecycle add 1tmsg-blobs expire-old --expire-days 7&lt;/
 &lt;h2&gt;最后&lt;/h2&gt;
 &lt;p&gt;这个项目的目标很小：让一段敏感内容安全地送到另一个人手里，看完就没了。部署不需要花钱，免费的 Workers 和 Durable Objects 额度足够日常使用；不想绑卡就走默认的仅文字版本，整个流程不会碰到 R2。&lt;/p&gt;
 &lt;p&gt;项目基于 MIT 许可开源，欢迎去 &lt;a href="https://github.com/CJSen/1tmsg"&gt;1tmsg&lt;/a&gt; 看看。如果觉得有用，麻烦点个 star。&lt;/p&gt;
-</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/38.html</guid><pubDate>Thu, 10 Dec 2026 18:36:18 +0000</pubDate></item><item><title>测试4-newigmeek</title><link>https://chjs.dpdns.org/post/36.html</link><description># 测试新版igmeek
+</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/38.html</guid><pubDate>Thu, 10 Dec 2026 18:36:18 +0000</pubDate></item><item><title>测试5-newigmeek</title><link>https://chjs.dpdns.org/post/37.html</link><description>![test5-1](https://github.com/user-attachments/assets/cbc74cd6-a79b-4b18-9035-f947966b5b92)
 
-### 不知道怎么样
+02:54
 
-反正随性写一些东西就对了
-![测试4](https://github.com/user-attachments/assets/e414008e-e456-4671-a86d-d0a144db2dad)
-
-试试看
-![igmeek 测试](https://github.com/user-attachments/assets/586271b4-926e-4f0e-bf2a-3c895ef06f64)
-
-第二张图
-![测试4-2](https://github.com/user-attachments/assets/b8a77373-b7f1-44da-9bfb-73efa0367ab6)
-
-再来一张
-![测试4-3](https://github.com/user-attachments/assets/e906b324-8133-4638-b703-ff677aec348e)
-
-再来一张
-![测试4-3](https://github.com/user-attachments/assets/3c0a3dee-465d-4c1c-aa96-29c77a7b4ef5)
-再来一张
-![测试4-4](https://github.com/user-attachments/assets/350ad4f4-3b5b-418b-aea5-725d656e30ce)
-
-01-24
-
-&lt;!-- ##{'timestamp':1796921280}## --&gt;。</description><content:encoded>&lt;h1&gt;测试新版igmeek&lt;/h1&gt;
-&lt;h3&gt;不知道怎么样&lt;/h3&gt;
-&lt;p&gt;反正随性写一些东西就对了&lt;br&gt;
-&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/e414008e-e456-4671-a86d-d0a144db2dad"&gt;&lt;img src="https://github.com/user-attachments/assets/e414008e-e456-4671-a86d-d0a144db2dad" alt="测试4" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;试试看&lt;br&gt;
-&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/586271b4-926e-4f0e-bf2a-3c895ef06f64"&gt;&lt;img src="https://github.com/user-attachments/assets/586271b4-926e-4f0e-bf2a-3c895ef06f64" alt="igmeek 测试" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;第二张图&lt;br&gt;
-&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/b8a77373-b7f1-44da-9bfb-73efa0367ab6"&gt;&lt;img src="https://github.com/user-attachments/assets/b8a77373-b7f1-44da-9bfb-73efa0367ab6" alt="测试4-2" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;再来一张&lt;br&gt;
-&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/e906b324-8133-4638-b703-ff677aec348e"&gt;&lt;img src="https://github.com/user-attachments/assets/e906b324-8133-4638-b703-ff677aec348e" alt="测试4-3" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;再来一张&lt;br&gt;
-&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/3c0a3dee-465d-4c1c-aa96-29c77a7b4ef5"&gt;&lt;img src="https://github.com/user-attachments/assets/3c0a3dee-465d-4c1c-aa96-29c77a7b4ef5" alt="测试4-3" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;br&gt;
-再来一张&lt;br&gt;
-&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/350ad4f4-3b5b-418b-aea5-725d656e30ce"&gt;&lt;img src="https://github.com/user-attachments/assets/350ad4f4-3b5b-418b-aea5-725d656e30ce" alt="测试4-4" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;01-24&lt;/p&gt;
-</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/36.html</guid><pubDate>Thu, 10 Dec 2026 16:51:53 +0000</pubDate></item><item><title>使用openspec 为minichat更新新特性</title><link>https://chjs.dpdns.org/post/32.html</link><description>记录一次使用 OpenSpec 为 minichat 增加特性的实践笔记
+&lt;!-- ##{'timestamp':1796925120}## --&gt;。</description><content:encoded>&lt;p&gt;&lt;a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/cbc74cd6-a79b-4b18-9035-f947966b5b92"&gt;&lt;img src="https://github.com/user-attachments/assets/cbc74cd6-a79b-4b18-9035-f947966b5b92" alt="test5-1" style="max-width: 100%;"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;02:54&lt;/p&gt;
+</content:encoded><guid isPermaLink="true">https://chjs.dpdns.org/post/37.html</guid><pubDate>Thu, 10 Dec 2026 17:52:00 +0000</pubDate></item><item><title>使用openspec 为minichat更新新特性</title><link>https://chjs.dpdns.org/post/32.html</link><description>记录一次使用 OpenSpec 为 minichat 增加特性的实践笔记
 
 minichat 是我二开的一个私密聊天室，之前给它加了图片和表情发送功能。</description><content:encoded>&lt;p&gt;记录一次使用 OpenSpec 为 minichat 增加特性的实践笔记&lt;/p&gt;
 &lt;p&gt;minichat 是我二开的一个私密聊天室，之前给它加了图片和表情发送功能。但因为使用很少，基本没有用户反馈，所以也就很久没更新。&lt;/p&gt;
