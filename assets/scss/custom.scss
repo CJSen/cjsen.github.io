@@ -1,0 +1,5 @@
+// 线上构建使用 --minify，会删除 <li> 之间的空白文本节点。
+// anatole 主题分页间距原本依赖该空白 + 2px margin，这里改为显式 margin 补偿。
+.pagination__list-item {
+  margin: 0 4px;
+}
