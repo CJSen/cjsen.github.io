@@ -19,6 +19,36 @@
   .theme--dark .sidebar__list-item img.social-icon {
     filter: invert(1);
   }
+  .sidebar__list-item svg.social-icon {
+    width: 1.8em;
+    height: 1.8em;
+    color: #14161a;
+  }
+  .theme--dark .sidebar__list-item svg.social-icon {
+    color: #eeeeee;
+  }
+  .sidebar__github-heatmap {
+    margin-top: 1.5em;
+    padding: 0 1em;
+    text-align: center;
+  }
+  .sidebar__github-heatmap img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 3px;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+  .sidebar__github-heatmap img:hover {
+    opacity: 1;
+  }
+  .theme--dark .sidebar__github-heatmap img {
+    filter: invert(1) hue-rotate(180deg);
+    opacity: 0.8;
+  }
 </style>
 <div class="sidebar">
   <div
@@ -60,7 +90,11 @@
             title="{{ $item.title }}"
           >
             {{ with $item.image }}
-              <img class="social-icon" src="{{ . | relURL }}" alt="{{ $item.title }}" />
+              {{ if eq $item.title "notify-hub" }}
+                {{ readFile (printf "static/%s" .) | safeHTML }}
+              {{ else }}
+                <img class="social-icon" src="{{ . | relURL }}" alt="{{ $item.title }}" />
+              {{ end }}
             {{ else }}
               <i class="{{ $item.icon }} social-icon" aria-hidden="true"></i>
             {{ end }}
@@ -68,6 +102,17 @@
         </li>
       {{ end }}
     </ul>
+    {{ with .Site.Params.githubUsername }}
+      <div class="sidebar__github-heatmap">
+        <a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer" title="GitHub 贡献热力图">
+          <img
+            src="https://ghchart.rshah.org/{{ . }}"
+            alt="GitHub contributions of {{ . }}"
+            loading="lazy"
+          />
+        </a>
+      </div>
+    {{ end }}
   </div>
   {{- partial "footer.html" (dict "context" . "footerClassModifier" "sidebar") -}}
 </div>

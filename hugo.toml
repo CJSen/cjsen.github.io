@@ -55,6 +55,7 @@ localizedDates = false
   description = "chjs的个人小站\n--但行好事，莫问前程"
   profilePicture = "images/head-boy.jpg"
   keywords = "技术, 开源, 生活, 随笔"
+  githubUsername = "CJSen"
   mainSections = ["posts"]
   postSectionName = "posts"
   singleDateFormat = "2006-01-02"
