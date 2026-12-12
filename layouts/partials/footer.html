@@ -1,0 +1,80 @@
+{{- $authorName := "" -}}
+{{- with .context.Site.Params.author -}}
+  {{- if reflect.IsMap . -}}
+    {{- with .name -}}
+      {{- $authorName = . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $authorName = . -}}
+  {{- end -}}
+{{- end -}}
+<footer class="footer footer__{{ .footerClassModifier }}">
+  <ul
+    class="footer__list {{ with .context.Site.Params.doNotLoadAnimations }}
+      .
+    {{ else }}
+      animated fadeInDown
+    {{ end }}"
+  >
+    <li class="footer__item">
+      &copy;
+      {{ if isset .context.Site.Params "copyright" }}
+        {{ replace .context.Site.Params.copyright "{{ YEAR }}" (now.Format "2006") | markdownify }}
+      {{ else }}
+        {{ $authorName }}
+        {{ now.Format "2006" }}
+      {{ end }}
+    </li>
+    {{ if eq .footerClassModifier "sidebar" }}
+      <li class="footer__item">
+        <span class="site-runtime"></span>
+        <span id="vercount_container_site_pv" style="display:none">
+          总浏览量 <span id="vercount_value_site_pv">0</span> 次
+        </span>
+      </li>
+    {{ else }}
+      <li class="footer__item">
+        <span class="site-runtime"></span>
+        <span>总浏览量 <span class="site-pv">0</span> 次</span>
+      </li>
+    {{ end }}
+    {{ range .context.Site.Menus.footer }}
+      <li class="footer__item">
+        <a
+          class="link"
+          href="{{ .URL }}"
+          {{ if strings.HasPrefix .URL "http" }}
+            target="_blank" rel="noopener noreferrer"
+          {{ end }}
+          title="{{ .Title }}"
+        >
+          {{ .Name }}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</footer>
+
+{{ if eq .footerClassModifier "base" }}
+  <script>
+    (function () {
+      var start = new Date("2023-03-23T00:00:00+08:00");
+      var days = Math.floor((Date.now() - start.getTime()) / 86400000);
+      var label = "网站运行" + days + "天 • ";
+      document.querySelectorAll(".site-runtime").forEach(function (el) {
+        el.innerHTML = label;
+      });
+
+      var src = document.getElementById("vercount_value_site_pv");
+      var targets = document.querySelectorAll(".site-pv");
+      if (src && targets.length) {
+        new MutationObserver(function () {
+          targets.forEach(function (el) {
+            el.textContent = src.textContent;
+          });
+        }).observe(src, { childList: true, characterData: true, subtree: true });
+      }
+    })();
+  </script>
+  <script async src="https://vercount.one/js"></script>
+{{ end }}

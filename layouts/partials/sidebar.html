@@ -1,0 +1,73 @@
+<style>
+  .sidebar__list-item a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8em;
+    height: 1.8em;
+    vertical-align: middle;
+  }
+  .sidebar__list-item i.social-icon {
+    font-size: 1.8em;
+    line-height: 1;
+  }
+  .sidebar__list-item img.social-icon {
+    width: 1.8em;
+    height: 1.8em;
+    object-fit: contain;
+  }
+  .theme--dark .sidebar__list-item img.social-icon {
+    filter: invert(1);
+  }
+</style>
+<div class="sidebar">
+  <div
+    class="sidebar__content {{ with .Site.Params.doNotLoadAnimations }}
+      .
+    {{ else }}
+      animated fadeInDown
+    {{ end }}"
+  >
+    <div class="sidebar__introduction">
+      <img
+        class="sidebar__introduction-profileimage"
+        src="{{ .Site.Params.profilePicture | relURL }}"
+        alt="profile picture"
+      />
+      {{ if .IsHome }}
+        <div class="sidebar__introduction-title">
+          <h1>
+            <a href="{{ .Site.BaseURL | relLangURL }}">{{ .Site.Params.Title }}</a>
+          </h1>
+        </div>
+      {{ else }}
+        <div class="sidebar__introduction-title">
+          <a href="{{ .Site.BaseURL | relLangURL }}">{{ .Site.Params.Title }}</a>
+        </div>
+      {{ end }}
+      <div class="sidebar__introduction-description">
+        <p>{{ replace .Site.Params.description "\n" "<br />" | safeHTML }}</p>
+      </div>
+    </div>
+    <ul class="sidebar__list">
+      {{ range $item := .Site.Params.socialIcons }}
+        <li class="sidebar__list-item">
+          <a
+            href="{{ $item.url }}"
+            target="_blank"
+            rel="noopener me"
+            aria-label="{{ $item.title }}"
+            title="{{ $item.title }}"
+          >
+            {{ with $item.image }}
+              <img class="social-icon" src="{{ . | relURL }}" alt="{{ $item.title }}" />
+            {{ else }}
+              <i class="{{ $item.icon }} social-icon" aria-hidden="true"></i>
+            {{ end }}
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{- partial "footer.html" (dict "context" . "footerClassModifier" "sidebar") -}}
+</div>

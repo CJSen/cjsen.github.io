@@ -1,0 +1,112 @@
+baseURL = "https://chjs.dpdns.org/"
+locale = "zh-cn"
+DefaultContentLanguage = "zh-cn"
+title = "CJSen's Blog"
+theme = "anatole"
+
+summarylength = 10
+enableEmoji = true
+enableRobotsTXT = true
+
+# Syntax highlighting
+pygmentsUseClasses = true
+pygmentsCodeFences = true
+pygmentsCodefencesGuessSyntax = true
+localizedDates = false
+
+# Mermaid
+[params.mermaid]
+  enable = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
+
+[taxonomies]
+  category = "categories"
+  series = "series"
+  tag = "tags"
+
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = true
+  [[related.indices]]
+    name = 'keywords'
+    weight = 100
+  [[related.indices]]
+    name = 'tags'
+    weight = 80
+
+[params]
+  title = "chjs's blog"
+  author = "Chjs"
+  description = "chjs的个人小站\n--但行好事，莫问前程"
+  profilePicture = "images/head-boy.jpg"
+  keywords = "技术, 开源, 生活, 随笔"
+  mainSections = ["posts"]
+  singleDateFormat = "2006-01-02"
+  indexDateFormat = "2006-01-02"
+  listDateFormat = "2006-01-02"
+  reversepagetitle = true
+  contentratio = 0.7
+
+  [[params.socialIcons]]
+    icon = "fa-brands fa-github"
+    title = "GitHub"
+    url = "https://github.com/CJSen"
+  [[params.socialIcons]]
+    image = "images/readbrief.png"
+    title = "ReadBrief"
+    url = "https://readbrief.936668.xyz/"
+  [[params.socialIcons]]
+    image = "images/1tmsg.svg"
+    title = "1tmsg"
+    url = "https://1tmsg.936668.xyz/"
+  [[params.socialIcons]]
+    image = "images/notify-hub.svg"
+    title = "notify-hub"
+    url = "https://nh.936668.xyz/"
+
+[[menu.main]]
+  name = "首页"
+  identifier = "home"
+  weight = 100
+  url = "/"
+
+[[menu.main]]
+  name = "文章"
+  identifier = "posts"
+  weight = 200
+  url = "/posts/"
+
+[[menu.main]]
+  name = "标签"
+  identifier = "tags"
+  weight = 300
+  url = "/tags/"
+
+[[menu.main]]
+  name = "关于"
+  identifier = "about"
+  weight = 400
+  url = "/about/"
+
+[[menu.main]]
+  name = "友链"
+  identifier = "links"
+  weight = 500
+  url = "/links/"
+
+[[menu.main]]
+  name = "碎碎念"
+  identifier = "muttering"
+  weight = 600
+  url = "/muttering/"
