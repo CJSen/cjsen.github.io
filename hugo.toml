@@ -8,6 +8,11 @@ summarylength = 10
 enableEmoji = true
 enableRobotsTXT = true
 
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
 [outputFormats.RSS]
   baseName = "rss"
 
@@ -58,6 +63,12 @@ localizedDates = false
   description = "chjs的个人小站\n--但行好事，莫问前程"
   profilePicture = "images/head-pai.jpg"
   keywords = "技术, 开源, 生活, 随笔"
+  # 社交分享默认图（Open Graph / Twitter）
+  images = ["images/head-pai.jpg"]
+  # Google Search Console 站点验证：填入 HTML 标签里的 content 值
+  googleSiteVerify = "Xp8iTDixqY_BUgpPF8x6ecjA668PaDkRhsYEoS_lZhE"
+  # Google Analytics 4 衡量 ID，格式 G-XXXXXXXXXX；留空则不加载统计脚本
+  gtagId = ""
   githubUsername = "CJSen"
   mainSections = ["posts"]
   postSectionName = "posts"
