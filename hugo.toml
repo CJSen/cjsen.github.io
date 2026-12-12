@@ -64,6 +64,7 @@ localizedDates = false
   reversepagetitle = true
   contentratio = 0.7
   disableTitleCapitalization = true
+  disableArchiveTitleStyling = true
 
   # Giscus 评论系统（基于 GitHub Discussions）
   [params.giscus]
