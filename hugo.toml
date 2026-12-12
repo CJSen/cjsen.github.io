@@ -111,6 +111,10 @@ localizedDates = false
     image = "images/notify-hub.svg"
     title = "notify-hub"
     url = "https://nh.936668.xyz/"
+  [[params.socialIcons]]
+    icon = "fa-solid fa-rss"
+    title = "RSS"
+    url = "/rss.xml"
 
 [[menu.main]]
   name = "首页"
