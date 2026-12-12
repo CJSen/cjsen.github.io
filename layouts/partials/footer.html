@@ -16,15 +16,6 @@
       animated fadeInDown
     {{ end }}"
   >
-    <li class="footer__item">
-      &copy;
-      {{ if isset .context.Site.Params "copyright" }}
-        {{ replace .context.Site.Params.copyright "{{ YEAR }}" (now.Format "2006") | markdownify }}
-      {{ else }}
-        {{ $authorName }}
-        {{ now.Format "2006" }}
-      {{ end }}
-    </li>
     {{ if eq .footerClassModifier "sidebar" }}
       <li class="footer__item">
         <span class="site-runtime"></span>
@@ -38,6 +29,15 @@
         <span>总浏览量 <span class="site-pv">0</span> 次</span>
       </li>
     {{ end }}
+    <li class="footer__item">
+      &copy;
+      {{ if isset .context.Site.Params "copyright" }}
+        {{ replace .context.Site.Params.copyright "{{ YEAR }}" (now.Format "2006") | markdownify }}
+      {{ else }}
+        {{ $authorName }}
+        {{ now.Format "2006" }}
+      {{ end }}
+    </li>
     {{ range .context.Site.Menus.footer }}
       <li class="footer__item">
         <a
