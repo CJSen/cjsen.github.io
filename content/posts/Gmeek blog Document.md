@@ -5,6 +5,7 @@ draft: true
 summary: "Gmeek 博客系统的官方文档入口链接。"
 tags:
   - "documentation"
+toc: true
 ---
 
 [Gmeek document](https://blog.meekdai.com/tag.html#Gmeek)

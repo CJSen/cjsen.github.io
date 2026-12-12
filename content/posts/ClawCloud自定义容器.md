@@ -5,6 +5,7 @@ draft: false
 summary: "为 ClawCloud 自制 Ubuntu 22.04 容器镜像，集成 uv Python、WebSSH 和 dufs 文件服务，实现持久化与远程管理。"
 tags:
   - "documentation"
+toc: true
 ---
 
 在使用 ClawCloud 过程中，发现其使用 k8s 的 pod 容器，所以在重启或者其他操作后，会还原系统，而且不能挂载整个“/”目录做持久化，所以搞了一个自用镜像。

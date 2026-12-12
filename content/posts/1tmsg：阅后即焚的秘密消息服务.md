@@ -7,6 +7,7 @@ tags:
   - "useful"
   - "selfmade"
   - "随笔"
+toc: true
 ---
 
 > 一个跑在 Cloudflare 上的自部署小工具：把密码、密钥、内部链接发给别人，对方看一次，服务器上的内容立刻删除。

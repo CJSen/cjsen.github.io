@@ -5,6 +5,7 @@ draft: false
 summary: "整理 A、AAAA、MX、CNAME、SRV、TXT 等常见 DNS 记录类型的用途与使用场景。"
 tags:
   - "documentation"
+toc: true
 ---
 
 最近买了一个域名挂载在 cf 大善人上，在配置的时候对各种主要 DNS 记录不大理解。经查询，特此记录。

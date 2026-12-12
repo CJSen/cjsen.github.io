@@ -56,11 +56,27 @@ localizedDates = false
   profilePicture = "images/head-boy.jpg"
   keywords = "技术, 开源, 生活, 随笔"
   mainSections = ["posts"]
+  postSectionName = "posts"
   singleDateFormat = "2006-01-02"
   indexDateFormat = "2006-01-02"
   listDateFormat = "2006-01-02"
   reversepagetitle = true
   contentratio = 0.7
+  disableTitleCapitalization = true
+
+  # Giscus 评论系统（基于 GitHub Discussions）
+  [params.giscus]
+    repo = "CJSen/cjsen.github.io"
+    repoID = "R_kgDOODFvZA"
+    category = "General"
+    categoryID = "DIC_kwDOODFvZM4DNRru"
+    mapping = "pathname"
+    strict = "0"
+    reactionsEnabled = "1"
+    emitMetadata = "0"
+    inputPosition = "bottom"
+    lang = "zh-CN"
+    loading = "lazy"
 
   [[params.socialIcons]]
     icon = "fa-brands fa-github"

@@ -5,6 +5,7 @@ draft: false
 summary: "转载：从 QQ 空间到独立博客，聊博客的意义，以及为何把内容托付给 GitHub 才能更长久。"
 tags:
   - "随笔"
+toc: true
 ---
 
 转载自 Gmeek 作者@Meekdai，文章链接：

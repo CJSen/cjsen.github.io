@@ -7,6 +7,7 @@ tags:
   - "documentation"
   - "useful"
   - "selfmade"
+toc: true
 ---
 
 记录一次使用 OpenSpec 为 minichat 增加特性的实践笔记

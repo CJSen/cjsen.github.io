@@ -5,6 +5,7 @@ draft: false
 summary: "通过调整 Chrome/Edge 浏览器语言顺序，解决 GitHub 图片加载失败的最简单方法。"
 tags:
   - "documentation"
+toc: true
 ---
 
 不是不支持简体中文吗？那直接修改成中文吧。。。。。就这么简单。

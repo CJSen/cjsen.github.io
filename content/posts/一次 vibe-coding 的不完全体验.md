@@ -6,6 +6,7 @@ summary: "一次真实的 AI 开发复盘：从调研、方案收敛到编码、
 tags:
   - "documentation"
   - "useful"
+toc: true
 ---
 
 ## 前言

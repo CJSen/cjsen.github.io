@@ -6,6 +6,7 @@ summary: "为 AstrBot 写的每日 60 秒新闻插件：定时或手动推送要
 tags:
   - "useful"
   - "selfmade"
+toc: true
 ---
 
 > 记录一次为 AstrBot 写插件的经历，顺便安利下这个自动推送新闻的小工具

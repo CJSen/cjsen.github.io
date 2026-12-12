@@ -6,6 +6,7 @@ summary: "一个自托管通知网关：通过一个 HTTP 接口，把消息同�
 tags:
   - "useful"
   - "selfmade"
+toc: true
 ---
 
 > 记录一个自托管通知网关：一个 HTTP 接口，把消息同时发到 QQ、Telegram、钉钉、飞书、Discord、Slack 和邮箱。

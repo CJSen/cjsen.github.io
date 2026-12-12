@@ -6,6 +6,7 @@ summary: "基于 pls 二开的命令行速查工具 lsx：轻量、数据新、�
 tags:
   - "useful"
   - "selfmade"
+toc: true
 ---
 
 > 记录一次二次开发 CLI 工具的心路历程，顺便安利下这个小而美的项目--[lsx](https://github.com/CJSen/lsx)

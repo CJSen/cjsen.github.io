@@ -6,6 +6,7 @@ summary: "为 IPv6-only 和小众架构的云服务器打包 WebSSH 可执行文
 tags:
   - "useful"
   - "selfmade"
+toc: true
 ---
 
 白嫖了几台小云服务器，但是苦于有些是 ipv6-only，有些国内难连接，所以在机器上部署了 webssh 以供使用。

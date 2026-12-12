@@ -6,6 +6,7 @@ summary: "GitHub 官方命令行工具 gh 的中文文档整理，涵盖安装�
 tags:
   - "documentation"
   - "useful"
+toc: true
 ---
 
 GitHub CLI (gh) 完整中文文档与使用指南
